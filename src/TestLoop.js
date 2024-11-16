@@ -1,4 +1,12 @@
-const testLoop = function(testcases, func) {
+/**
+ * @param {[object]} testcases 
+ * @param {function} func 
+ * @param {[integer]} tcSelection 
+ */
+const testLoop = function (testcases, func, tcSelection) {
+    if (tcSelection) {
+        testcases = testcases.filter((val, idx, arr) => tcSelection.includes(idx))
+    }
     testcases.forEach((tc, idx) => {
         console.log(idx + 1, ". Test Case: ", JSON.stringify(tc))
         if (tc.expect == undefined) {

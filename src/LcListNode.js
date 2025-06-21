@@ -1,7 +1,7 @@
 class LcListNode {
     constructor(val, next) {
         this.val = val
-        this.next = next
+        this.next = next || null
     }
 
     logList() {
@@ -19,14 +19,22 @@ class LcListNode {
     }
 
     static ListNode(val, next) {
-        return new LcListNode(val, next)
+        if (typeof val == "number") {
+            return new LcListNode(val, next)
+        }
+        if (val instanceof LcListNode) {
+            val.next = next
+            return val
+        }
+        return null
     }
 
-    static fromArray(...nums) {
-        var prev = new LcListNode(nums[0])
+    static fromArray(...nodes) {
+        var prev
+        prev = LcListNode.ListNode(nodes[0])
         var root = prev
-        for (var i = 1; i < nums.length; ++i) {
-            var curr = new LcListNode(nums[i])
+        for (var i = 1; i < nodes.length; ++i) {
+            var curr = LcListNode.ListNode(nodes[i])
             prev.next = curr
             prev = curr
         }

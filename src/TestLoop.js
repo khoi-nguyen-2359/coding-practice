@@ -9,7 +9,7 @@ const testLoop = function (testcases, func, tcSelection) {
     }
     testcases.forEach((tc, idx) => {
         console.log(idx + 1, ". Test Case: ", JSON.stringify(tc))
-        if (tc.expect == undefined) {
+        if (tc.expect === undefined) {
             console.log("❗️ TestCase.expect field must be defined. Exit.")
             return
         }
